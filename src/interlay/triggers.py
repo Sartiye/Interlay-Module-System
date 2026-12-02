@@ -88,10 +88,6 @@ ti_on_presentation_mouse_press = -64.0
 ti_on_init_map_icon = -70.0
 ti_on_switch_to_map = -75.0
 
-TRIGGER_NAMES = {value: name for name, value in list(globals().items())
-                 if name.startswith("ti_") and isinstance(value, float)}
-
-
 # WSE2 SDK additions.
 ti_on_scene_prop_stepped_on = -100.0
 ti_on_scene_prop_intersect_with_agent = -100.0
@@ -238,11 +234,9 @@ gk_custom_18 = 92
 gk_custom_19 = 93
 gk_custom_20 = 94
 
-def _register_trigger_names():
-    for name, value in list(globals().items()):
-        if name.startswith("ti_") and isinstance(value, float):
-            TRIGGER_NAMES.setdefault(value, name)
-
-
-_register_trigger_names()
-del _register_trigger_names
+# Prefer the first declared alias to keep generated event names stable.
+TRIGGER_NAMES = {}
+for _name, _value in list(globals().items()):
+    if _name.startswith("ti_") and isinstance(_value, float):
+        TRIGGER_NAMES.setdefault(_value, _name)
+del _name, _value

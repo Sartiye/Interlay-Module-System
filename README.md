@@ -118,7 +118,7 @@ and their source/IR locations.
 Both modules reproduce all 31 supported files through generated source,
 including builds starting from empty IR directories. Native preserves all
 **920,229 byte tokens**, including legacy text bytes and repeated identifiers.
-The repository also has **92 passing tests** covering individual formats,
+The repository's test suite covers individual formats,
 cross-format references, source generation, and project services.
 
 These checks establish data reconstruction fidelity. In-game behavior has not
