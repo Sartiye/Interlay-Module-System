@@ -26,6 +26,53 @@ def compile_project(source, output):
 
 
 class TextPipelineTests(unittest.TestCase):
+    def test_empty_text_values_are_rejected_but_encoded_blank_spaces_are_valid(self):
+        from src.ir0.texts import TextEntry
+
+        for kind in ('string', 'quick_string'):
+            with self.subTest(kind=kind):
+                document = TextResourcesDocument(entries=[TextEntry(localization='empty', value='', kind=kind)])
+                with self.assertRaisesRegex(ValueError, 'str_clear'):
+                    document.allocate_ids()
+                document.entries[0].value = ' \t\n'
+                document.allocate_ids()
+                document.entries[0].value = 'bad\vvalue'
+                with self.assertRaisesRegex(ValueError, 'unsupported whitespace'):
+                    document.allocate_ids()
+
+    def test_empty_inline_quick_string_fails_before_ir_or_txt_is_published(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            scripts = root / 'src/scripts'
+            scripts.mkdir(parents=True)
+            source = scripts / 'clear.py'
+            source.write_text(
+                'from interlay.script import Script\n'
+                'from interlay.ops import str_store_string\n'
+                'class script_clear(Script):\n'
+                '    def run(self):\n'
+                "        str_store_string(40, '')\n"
+            )
+            output = root / 'ir0/scripts.json'
+            output.parent.mkdir()
+            originals = {'scripts.json': '{"version": 1, "scripts": []}', 'texts.json': '{"entries": []}'}
+            for name, content in originals.items(): (output.parent / name).write_text(content)
+            with self.assertRaisesRegex(ValueError, 'str_clear'):
+                compile_project(scripts, output)
+            for name, content in originals.items():
+                self.assertEqual((output.parent / name).read_text(), content)
+            source.write_text(
+                'from interlay.script import Script\n'
+                'from interlay.ops import str_clear\n'
+                'class script_clear(Script):\n'
+                '    def run(self):\n'
+                '        str_clear(40)\n'
+            )
+            compile_project(scripts, output)
+            with contextlib.redirect_stdout(io.StringIO()):
+                export_module(str(root / 'ir0'), str(root / 'output'))
+            self.assertEqual((root / 'output/quick_strings.txt').read_text(), '0\n')
+
     def test_imported_empty_quick_string_keys_roundtrip_with_references(self):
         for repeated, merged in product((False, True), repeat=2):
             with self.subTest(repeated=repeated, merged=merged), tempfile.TemporaryDirectory() as temp:

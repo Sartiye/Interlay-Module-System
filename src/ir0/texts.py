@@ -252,6 +252,19 @@ class TextResourcesDocument:
                 raise ValueError("Register text before allocating numeric IDs")
             if not isinstance(entry.value, str):
                 raise ValueError("Text values must be strings")
+            encoded = encode_text_value(entry.value)
+            if not encoded:
+                raise ValueError(
+                    f"Text {entry.key!r} has an empty value, which would create a malformed "
+                    "Warband text-table record and can crash the game at startup. "
+                    "Use str_clear(register) to clear a string register instead of "
+                    "str_store_string(register, '')."
+                )
+            if any(character in encoded for character in ' \t\r\n\v\f'):
+                raise ValueError(
+                    f"Text {entry.key!r} contains unsupported whitespace after text encoding; "
+                    "Warband text-table values must occupy one token."
+                )
             if (not isinstance(entry.localization, str)
                 or (not entry.localization and (entry.kind != "quick_string" or entry.id is None or entry.id == -1))
                 or re.search(r"\s", entry.localization)):

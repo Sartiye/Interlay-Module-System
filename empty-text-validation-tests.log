@@ -1,0 +1,16 @@
+test_alphabetical_files_preserve_text_ids_with_direct_imports (tests.formats.test_texts_pipeline.TextPipelineTests.test_alphabetical_files_preserve_text_ids_with_direct_imports) ... ok
+test_decompile_source_ir_export_preserves_ids_values_and_unused_text (tests.formats.test_texts_pipeline.TextPipelineTests.test_decompile_source_ir_export_preserves_ids_values_and_unused_text) ... ok
+test_empty_inline_quick_string_fails_before_ir_or_txt_is_published (tests.formats.test_texts_pipeline.TextPipelineTests.test_empty_inline_quick_string_fails_before_ir_or_txt_is_published) ... ok
+test_empty_localization_requires_a_pinned_quick_string (tests.formats.test_texts_pipeline.TextPipelineTests.test_empty_localization_requires_a_pinned_quick_string) ... ok
+test_empty_text_values_are_rejected_but_encoded_blank_spaces_are_valid (tests.formats.test_texts_pipeline.TextPipelineTests.test_empty_text_values_are_rejected_but_encoded_blank_spaces_are_valid) ... ok
+test_generated_keys_follow_pk_cutoff_extension_and_suffix_rules (tests.formats.test_texts_pipeline.TextPipelineTests.test_generated_keys_follow_pk_cutoff_extension_and_suffix_rules) ... ok
+test_grouped_declarations_inline_text_and_macros_compile_to_ir_only (tests.formats.test_texts_pipeline.TextPipelineTests.test_grouped_declarations_inline_text_and_macros_compile_to_ir_only) ... ok
+test_imported_empty_quick_string_keys_roundtrip_with_references (tests.formats.test_texts_pipeline.TextPipelineTests.test_imported_empty_quick_string_keys_roundtrip_with_references) ... ok
+test_legacy_ir_helpers_and_quick_reference_manager_remain_supported (tests.formats.test_texts_pipeline.TextPipelineTests.test_legacy_ir_helpers_and_quick_reference_manager_remain_supported) ... ok
+test_numeric_ids_fill_vacancies_independently_in_each_table (tests.formats.test_texts_pipeline.TextPipelineTests.test_numeric_ids_fill_vacancies_independently_in_each_table) ... ok
+test_text_errors_leave_both_project_ir_documents_unchanged (tests.formats.test_texts_pipeline.TextPipelineTests.test_text_errors_leave_both_project_ir_documents_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.923s
+
+OK

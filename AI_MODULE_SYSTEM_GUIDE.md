@@ -90,6 +90,10 @@ The complete source and IR contract is in [Texts Guide](docs/formats/TEXTS_GUIDE
 - `TextEntry.id` is a numeric table position, resolved during compilation.
 - `localization` is an unprefixed textual key; `value` is display text.
 - `kind` is `string` or `quick_string`; their numeric spaces are independent.
+- Text values must encode as one nonempty Warband table token. Empty values are
+  rejected before IR/TXT publication because they can crash native startup. Use
+  `str_clear(register)` to clear a string register, not `str_store_string(register, '')`.
+  A deliberate space-only display value is valid (it encodes as underscores).
 - `String(value=..., id=..., localization=...)` and `QuickString(...)` share this
   API. Numeric IDs and localization may both be omitted.
 - Generated localization starts at twenty characters and extends on collision,
